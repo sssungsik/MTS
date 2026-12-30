@@ -388,3 +388,103 @@ body {
 #rtax .r dt { color: var(--sub); }
 #rtax .r dd { margin: 0; font-weight: 600; text-align: right; }
 #rtax .w { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--mute); }
+
+/* ===== 본문 ===== */
+.app .cate { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 15px; font-weight: 600; color: var(--sub); }
+.cate .mark { width: 28px; height: 28px; font-size: 10px; }
+.app .title { font-size: 28px; line-height: 1.35; padding: 12px 0 8px; overflow-wrap: anywhere; }
+.article_view { margin-top: 32px; font-size: 17px; line-height: 1.75; overflow-wrap: anywhere; }
+.article_view p, .article_view li { font-size: 17px; line-height: 1.75; }
+.app .article_view p { margin: 0 0 14px; }
+.app .article_view h1, .app .article_view h2, .app .article_view h3, .app .article_view h4 { padding: 0; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; }
+.app .article_view h1 { font-size: 24px; margin: 48px 0 14px; }
+.app .article_view h2 { font-size: 22px; margin: 44px 0 14px; }
+.app .article_view h3 { font-size: 19px; margin: 32px 0 10px; }
+.app .article_view h4 { font-size: 17px; margin: 28px 0 8px; }
+.article_view ul, .article_view ol { margin: 14px 0; padding-left: 22px; }
+.article_view li + li { margin-top: 6px; }
+.app .article_view a { color: var(--downtext); text-decoration: underline; text-underline-offset: 3px; }
+.article_view img, .article_view video { max-width: 100%; height: auto; border-radius: 12px; }
+.article_view iframe { max-width: 100%; }
+.article_view figure { margin: 18px 0; max-width: 100%; }
+.article_view hr { margin: 32px 0; }
+.article_view :not(pre) > code { font: .88em/1.6 "JetBrains Mono", Consolas, monospace; background: var(--fill); padding: 3px 6px; border-radius: 6px; }
+.article_view pre { margin: 18px 0; background: var(--fill); border-radius: 14px; overflow: hidden; }
+.article_view pre code, .article_view pre code.hljs { display: block; padding: 18px; overflow-x: auto; font: 14px/1.7 "JetBrains Mono", Consolas, monospace; white-space: pre; overflow-wrap: normal; }
+.app .article_view blockquote { margin: 18px 0; padding: 16px 18px; border: 0; border-radius: 14px; background: var(--fill); font-size: 16px; text-align: left; }
+.article_view blockquote > :last-child { margin-bottom: 0 !important; }
+.article_view blockquote pre { background: var(--bg); }
+.table-scroll { overflow-x: auto; margin: 18px 0; }
+.article_view table { border-collapse: collapse; font-size: 15px; }
+.article_view th, .article_view td { padding: 10px 12px; border: 1px solid var(--line); }
+.article_view th { background: var(--fill); font-weight: 600; }
+
+/* ===== 안내 글 (content/210.html처럼 <div class="guide">로 감싼 글) ===== */
+.guide { --page: #f2f4f6; --card: #fff; --soft: #e5e8eb; margin: 0 -20px; padding: 0 20px 28px; background: var(--page); font-size: 16px; }
+[data-theme=dark] .guide { --page: #101014; --card: #26262e; --soft: #1c1c22; }
+.app .article_view .guide :is(p, li, span) { font-size: 16px; line-height: 1.6; }
+.app .article_view .guide p { margin: 0; }
+.app .article_view .guide :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.app .article_view .guide li { margin: 0; }
+.app .article_view .guide h2 { margin: 52px 0 16px; font-size: 20px; }
+.app .article_view .guide .g-tabs + h2 { margin-top: 24px; }
+.app .article_view .guide .g-card { padding: 20px; border-radius: 14px; background: var(--card); }
+.app .article_view .guide .g-card + .g-card { margin-top: 10px; }
+/* 배너. 상품마다 그림 클래스(.g-fund)를 하나씩 추가한다 */
+.app .article_view .guide .g-hero { margin: 0 -20px; padding: 28px 20px 0; background: #17305c; color: #fff; }
+.app .article_view .guide .g-hero p { font-size: 21px; line-height: 1.5; }
+.guide .g-hero::after { content: ""; display: block; max-width: 420px; margin: 8px auto 0; aspect-ratio: 360 / 170; background: center / contain no-repeat; }
+.guide .g-fund::after { background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 360 170%27%3E%3Cg fill=%27none%27 stroke=%27%238fb8f5%27 stroke-width=%271.5%27 stroke-dasharray=%272 5%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M62 82Q105 18 168 28%27/%3E%3Cpath d=%27M36 84Q90 2 172 20%27/%3E%3Cpath d=%27M298 82Q255 18 192 28%27/%3E%3Cpath d=%27M324 84Q270 2 188 20%27/%3E%3C/g%3E%3Ccircle cx=%2736%27 cy=%27100%27 r=%279%27 fill=%27%238fb8f5%27/%3E%3Cpath d=%27M21 128a15 16 0 0 1 30 0z%27 fill=%27%238fb8f5%27/%3E%3Ccircle cx=%2788%27 cy=%27100%27 r=%279%27 fill=%27%238fb8f5%27/%3E%3Cpath d=%27M73 128a15 16 0 0 1 30 0z%27 fill=%27%238fb8f5%27/%3E%3Cg stroke=%27%2317305c%27 stroke-width=%273%27%3E%3Ccircle cx=%2762%27 cy=%27106%27 r=%279%27 fill=%27%23fff%27/%3E%3Cpath d=%27M47 134a15 16 0 0 1 30 0z%27 fill=%27%23fff%27/%3E%3C/g%3E%3Ccircle cx=%27272%27 cy=%27100%27 r=%279%27 fill=%27%238fb8f5%27/%3E%3Cpath d=%27M257 128a15 16 0 0 1 30 0z%27 fill=%27%238fb8f5%27/%3E%3Ccircle cx=%27324%27 cy=%27100%27 r=%279%27 fill=%27%238fb8f5%27/%3E%3Cpath d=%27M309 128a15 16 0 0 1 30 0z%27 fill=%27%238fb8f5%27/%3E%3Cg stroke=%27%2317305c%27 stroke-width=%273%27%3E%3Ccircle cx=%27298%27 cy=%27106%27 r=%279%27 fill=%27%23fff%27/%3E%3Cpath d=%27M283 134a15 16 0 0 1 30 0z%27 fill=%27%23fff%27/%3E%3C/g%3E%3Ctext x=%2762%27 y=%27158%27 font-size=%2713%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27 font-family=%27Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif%27%3E%ED%88%AC%EC%9E%90%EC%9E%90%3C/text%3E%3Ctext x=%27298%27 y=%27158%27 font-size=%2713%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27 font-family=%27Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif%27%3E%ED%88%AC%EC%9E%90%EC%9E%90%3C/text%3E%3Cpath d=%27M163 54L152 34Q166 42 180 34 194 42 208 34L197 54z%27 fill=%27%235b9bff%27/%3E%3Cpath d=%27M165 60C128 84 112 122 122 148Q128 162 146 162H214Q232 162 238 148C248 122 232 84 195 60z%27 fill=%27%233182f6%27/%3E%3Crect x=%27158%27 y=%2752%27 width=%2744%27 height=%2710%27 rx=%275%27 fill=%27%23ffc53d%27/%3E%3Ctext x=%27180%27 y=%27124%27 font-size=%2726%27 font-weight=%27700%27 fill=%27%23fff%27 text-anchor=%27middle%27 font-family=%27Pretendard,Apple SD Gothic Neo,Malgun Gothic,sans-serif%27%3E%ED%8E%80%EB%93%9C%3C/text%3E%3C/svg%3E"); }
+/* 섹션 이동 탭 */
+.app .article_view .guide .g-tabs { position: sticky; top: 56px; z-index: 3; display: flex; gap: 8px; margin: 0 -20px; padding: 12px 20px; overflow-x: auto; scrollbar-width: none; background: var(--page); }
+.guide .g-tabs::-webkit-scrollbar { display: none; }
+.app .article_view .guide .g-tabs li { flex: none; }
+.app .article_view .guide .g-tabs button { height: 40px; padding: 0 14px; border-radius: 10px; background: var(--card); font-size: 15px; font-weight: 500; color: var(--sub); white-space: nowrap; }
+.app .article_view .guide .g-tabs [aria-current] { background: var(--ink); color: var(--bg); font-weight: 700; }
+/* 그림 카드 */
+.app .article_view .guide .g-easy { margin: 28px 0 12px; font-size: 17px; font-weight: 700; text-align: center; }
+.app .article_view .guide .g-pic { text-align: center; }
+.app .article_view .guide .g-pic > p:not(:first-child) { font-size: 14px; color: var(--sub); }
+.app .article_view .guide .g-pic i, .app .article_view .guide .g-list > li::before { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--page); font-size: 13px; font-style: normal; font-weight: 600; line-height: 1; color: var(--mute); }
+.app .article_view .guide .g-pic i { margin-right: 8px; }
+.app .article_view .guide .g-people { display: flex; justify-content: center; margin: 14px 0 6px; }
+.app .article_view .guide .g-people span { flex: 0 1 52px; font-size: 28px; line-height: 1.3; }
+.app .article_view .guide .g-result { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 14px 0 4px; }
+.app .article_view .guide .g-result span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 14px; font-weight: 700; color: #fff; }
+.app .article_view .guide .g-result .g-pro { width: auto; font-size: 40px; }
+.app .article_view .guide .g-plus { background: #d92f3e; }
+.app .article_view .guide .g-minus { background: #1b64da; }
+/* 전문가에서 투자자로 내려가는 선과 화살표 */
+.app .article_view .guide .g-tree { position: relative; margin-top: 8px; padding-top: 14px; }
+.guide .g-tree::before { content: ""; position: absolute; top: 0; left: 50%; height: 14px; border-left: 1.5px solid var(--mute); }
+.guide .g-tree span { position: relative; padding-top: 24px; }
+.guide .g-tree span::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 1.5px solid var(--mute); }
+.guide .g-tree span:first-child::before { left: 50%; }
+.guide .g-tree span:last-child::before { right: 50%; }
+.guide .g-tree span::after { content: "↓"; position: absolute; top: 1px; left: 0; right: 0; font-size: 18px; line-height: 1.2; color: var(--mute); }
+/* 번호 목록 */
+.app .article_view .guide .g-list { counter-reset: g; }
+.app .article_view .guide .g-list > li { position: relative; padding-left: 34px; counter-increment: g; }
+.app .article_view .guide .g-list > li + li { margin-top: 18px; }
+.app .article_view .guide .g-list > li::before { content: counter(g); position: absolute; left: 0; top: 2px; }
+.app .article_view .guide .g-list :is(b, span) { display: block; }
+.app .article_view .guide .g-list span { margin-top: 4px; color: var(--sub); }
+/* 장단점 */
+.app .article_view .guide .g-vs { display: grid; grid-template-columns: 1fr 1fr; }
+.app .article_view .guide .g-vs > div { display: flex; flex-direction: column; }
+.app .article_view .guide .g-vs p { margin-bottom: 10px; font-weight: 600; }
+.app .article_view .guide .g-vs > div + div p { text-align: right; }
+.app .article_view .guide .g-vs ul { flex: 1; padding: 18px 14px; border-radius: 14px 0 0 14px; background: var(--card); }
+.app .article_view .guide .g-vs > div + div ul { border-radius: 0 14px 14px 0; background: var(--soft); }
+.app .article_view .guide .g-vs li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.5; }
+.app .article_view .guide .g-vs li + li { margin-top: 14px; }
+.guide .g-vs li::before { content: "✔"; position: absolute; left: 0; font-size: 13px; }
+.guide .g-vs > div + div li::before { content: "✘"; }
+/* 유의사항 */
+.app .article_view .guide .g-warn { position: relative; padding-left: 52px; }
+.guide .g-warn::before { content: "🚨"; position: absolute; left: 20px; top: 20px; line-height: 1.6; }
+.app .article_view .guide .g-warn p + p { margin-top: 4px; color: var(--sub); }
+.app .article_view .guide .g-note { margin-top: 40px; font-size: 13px; color: var(--mute); }
+.app .article_view .guide .g-next { margin-top: 24px; }
+.app .article_view .guide .g-next a { display: block; padding: 15px; border: 1px solid var(--mute); border-radius: 12px; background: var(--card); font-weight: 600; text-align: center; text-decoration: none; color: var(--ink); }
+@media (max-width: 359px) { .app .article_view .guide .g-vs ul { padding: 16px 10px; } }

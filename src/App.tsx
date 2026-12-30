@@ -6,6 +6,7 @@ import { List } from './screens/List'
 import { Menu } from './screens/Menu'
 import { More } from './screens/More'
 import { Now } from './screens/Now'
+import { Post } from './screens/Post'
 import { Search } from './screens/Search'
 import { Tax } from './screens/Tax'
 
@@ -29,16 +30,17 @@ export function App() {
   else if (view === 'search') screen = <Search />
   else if (view === 'more') screen = <More />
   else if (view === 'tax') return <Tax route={route} /> // 하단에 자체 버튼이 있어 탭을 숨긴다
+  else if (view === 'post') screen = <Post key={route.key} route={route} />
   else if (view === 'list') screen = <List key={route.key} route={route} />
   else screen = <Home route={route} />
 
-  // 글 목록에서 연 메뉴는 메뉴 탭을 다시 누르면 닫고 보던 목록으로 돌아간다
+  // 글이나 목록에서 연 메뉴는 메뉴 탭을 다시 누르면 닫고 보던 곳으로 돌아간다
   const closeMenu = (e: MouseEvent) => {
-    if (view !== 'menu' || previousRoute()?.path[0] !== 'list') return
+    if (view !== 'menu' || !['list', 'post'].includes(previousRoute()?.path[0] ?? '')) return
     e.preventDefault()
     history.back()
   }
-  const tab = view === 'list' || view === 'more' ? 'menu' : TABS.some(([v]) => v === view) ? view : ''
+  const tab = ['list', 'post', 'more'].includes(view) ? 'menu' : TABS.some(([v]) => v === view) ? view : ''
   return (
     <>
       {screen}

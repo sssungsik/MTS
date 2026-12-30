@@ -4,7 +4,7 @@
 
 - **화면**: 홈, 메뉴, 탐색, 현재가, 검색
 - **시세**: [sssungsik.github.io](https://github.com/sssungsik/sssungsik.github.io) 저장소가 모은 종가를 읽습니다. 비트코인만 업비트 실시간 시세입니다.
-- **글**: 원본은 [티스토리 블로그](https://sssungsik.tistory.com)에 있고, 매일 제목과 요약만 가져옵니다.
+- **글**: 원본은 [티스토리 블로그](https://sssungsik.tistory.com)에 있고, 매일 제목과 요약만 가져옵니다. `content/글번호.html`이 있는 글은 사이트 안에서 바로 읽습니다.
 
 React, TypeScript, Vite로 만들었고 차트는 라이브러리 없이 canvas에 직접 그립니다.
 
