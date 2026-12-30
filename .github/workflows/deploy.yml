@@ -1,0 +1,40 @@
+# main 에 push하거나 매일 새벽에 글 목록을 새로 읽어 https://sssungsik.github.io/MTS/ 에 배포한다
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '10 19 * * *' # 한국 시간 04:10
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # 블로그를 읽지 못해도 저장소에 있는 글 목록으로 배포한다
+      - run: npm run posts || echo "::warning::글 목록을 새로 읽지 못해 저장된 목록을 씁니다"
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v5
