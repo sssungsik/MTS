@@ -7,6 +7,7 @@ import { Menu } from './screens/Menu'
 import { More } from './screens/More'
 import { Now } from './screens/Now'
 import { Search } from './screens/Search'
+import { Tax } from './screens/Tax'
 
 const TABS: [view: string, name: string, icon: ReactNode][] = [
   ['menu', '메뉴', <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" /></svg>],
@@ -27,6 +28,7 @@ export function App() {
   else if (view === 'now') screen = <Now route={route} />
   else if (view === 'search') screen = <Search />
   else if (view === 'more') screen = <More />
+  else if (view === 'tax') return <Tax route={route} /> // 하단에 자체 버튼이 있어 탭을 숨긴다
   else if (view === 'list') screen = <List key={route.key} route={route} />
   else screen = <Home route={route} />
 

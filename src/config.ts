@@ -6,6 +6,9 @@ export const BLOG = 'https://sssungsik.tistory.com'
 /** 시세, 조회수 파일이 있는 곳. sssungsik.github.io 저장소의 stocks.yml, visitors.yml 이 갱신한다 */
 export const DATA = 'https://sssungsik.github.io'
 
+/** 블로그 글 대신 이 사이트의 화면을 여는 글: 글 번호 -> 화면 */
+export const SCREENS: Record<number, string> = { 213: '/tax' }
+
 /** 메뉴 항목. [이름, 글 번호]는 블로그 글, [이름, 주소]는 이 사이트의 화면, 이름만 쓰면 준비중이라 숨긴다. '# 이름'은 중간 제목 */
 export type MenuItem = string | [name: string, to: number | string]
 export type MenuTab = [name: string, groups: [name: string, items: MenuItem[]][]]
