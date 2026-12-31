@@ -33,11 +33,15 @@ async function get(path) {
 }
 
 const total = (html) => Number(html.match(/<p>글 ([\d,]+)개<\/p>/)?.[1].replaceAll(',', '') ?? 0)
+// 오늘 쓴 글은 날짜 대신 시각(09:38:50)만 나오므로 오늘 날짜(한국 시간)로 바꾼다
+const day = (s) => /^\d+:\d+/.test(s)
+  ? new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10)
+  : (s.match(/\d+/g) ?? []).slice(0, 3).map((x) => x.padStart(2, '0')).join('-')
 const items = (html) => [...html.matchAll(/<a class="item" href="\/(\d+)[^"]*">([\s\S]*?)<\/a>/g)].map(([, id, body]) => ({
   id: Number(id),
   title: text(body.match(/<strong>([\s\S]*?)<\/strong>/)?.[1] ?? ''),
   sum: text(body.match(/class="sum">([\s\S]*?)<\/span>/)?.[1] ?? '').slice(0, 110),
-  date: (body.match(/class="date">([\s\S]*?)<\/span>/)?.[1].match(/\d+/g) ?? []).slice(0, 3).map((x) => x.padStart(2, '0')).join('-'),
+  date: day(text(body.match(/class="date">([\s\S]*?)<\/span>/)?.[1] ?? '')),
 }))
 async function list(path) {
   const first = await get(path)
